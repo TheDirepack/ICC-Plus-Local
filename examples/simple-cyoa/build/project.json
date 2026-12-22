@@ -1,5 +1,5 @@
 {
-  "version": "2.10.7",
+  "version": "2.11.4",
   "activated": [
     ""
   ],
@@ -22,8 +22,6 @@
       "currentChoices": 0,
       "rowJustify": "start",
       "requireds": [],
-      "isEditModeOn": false,
-      "isRequirementOpen": false,
       "objects": [
         {
           "id": "origin_station",
@@ -36,7 +34,6 @@
           "isActive": false,
           "multipleUseVariable": 0,
           "initMultipleTimesMinus": 0,
-          "selectedThisManyTimesProp": 0,
           "requireds": [],
           "addons": [],
           "scores": [
@@ -44,7 +41,6 @@
               "idx": "score_origin_station_cp",
               "id": "cp",
               "value": 1,
-              "type": "",
               "requireds": [],
               "beforeText": "Cost:",
               "afterText": "points",
@@ -65,7 +61,6 @@
           "isActive": false,
           "multipleUseVariable": 0,
           "initMultipleTimesMinus": 0,
-          "selectedThisManyTimesProp": 0,
           "requireds": [],
           "addons": [],
           "scores": [
@@ -73,7 +68,6 @@
               "idx": "score_origin_frontier_cp",
               "id": "cp",
               "value": 1,
-              "type": "",
               "requireds": [],
               "beforeText": "Cost:",
               "afterText": "points",
@@ -104,8 +98,6 @@
       "currentChoices": 0,
       "rowJustify": "start",
       "requireds": [],
-      "isEditModeOn": false,
-      "isRequirementOpen": false,
       "objects": [
         {
           "id": "specialty_engineer",
@@ -118,7 +110,6 @@
           "isActive": false,
           "multipleUseVariable": 0,
           "initMultipleTimesMinus": 0,
-          "selectedThisManyTimesProp": 0,
           "requireds": [],
           "addons": [],
           "scores": [
@@ -126,7 +117,6 @@
               "idx": "score_specialty_engineer_cp",
               "id": "cp",
               "value": 2,
-              "type": "",
               "requireds": [],
               "beforeText": "Cost:",
               "afterText": "points",
@@ -147,7 +137,6 @@
           "isActive": false,
           "multipleUseVariable": 0,
           "initMultipleTimesMinus": 0,
-          "selectedThisManyTimesProp": 0,
           "requireds": [],
           "addons": [],
           "scores": [
@@ -155,7 +144,6 @@
               "idx": "score_specialty_scout_cp",
               "id": "cp",
               "value": 2,
-              "type": "",
               "requireds": [],
               "beforeText": "Cost:",
               "afterText": "points",
@@ -186,8 +174,6 @@
       "currentChoices": 0,
       "rowJustify": "start",
       "requireds": [],
-      "isEditModeOn": false,
-      "isRequirementOpen": false,
       "objects": [
         {
           "id": "gear_drone",
@@ -200,14 +186,12 @@
           "isActive": false,
           "multipleUseVariable": 0,
           "initMultipleTimesMinus": 0,
-          "selectedThisManyTimesProp": 0,
           "requireds": [
             {
               "required": true,
               "requireds": [],
               "orRequired": [],
               "orRequireds": [],
-              "id": "",
               "type": "id",
               "reqId": "specialty_engineer",
               "reqId1": "",
@@ -220,8 +204,7 @@
               "beforeText": "Required:",
               "orNum": 1,
               "selNum": 1,
-              "selFromOperators": "1",
-              "more": []
+              "selFromOperators": "1"
             }
           ],
           "addons": [],
@@ -230,7 +213,6 @@
               "idx": "score_gear_drone_cp",
               "id": "cp",
               "value": 2,
-              "type": "",
               "requireds": [],
               "beforeText": "Cost:",
               "afterText": "points",
@@ -251,7 +233,6 @@
           "isActive": false,
           "multipleUseVariable": 0,
           "initMultipleTimesMinus": 0,
-          "selectedThisManyTimesProp": 0,
           "requireds": [],
           "addons": [],
           "scores": [
@@ -259,7 +240,6 @@
               "idx": "score_gear_survey_cp",
               "id": "cp",
               "value": 1,
-              "type": "",
               "requireds": [],
               "beforeText": "Cost:",
               "afterText": "points",
@@ -281,8 +261,7 @@
       "initValue": 0,
       "activatedId": "",
       "beforeText": "Point 1:",
-      "afterText": "",
-      "category": -1
+      "afterText": ""
     }
   ]
 }

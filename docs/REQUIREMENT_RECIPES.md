@@ -38,7 +38,7 @@ For a multiple-selection count, use the ICC Plus `/ON#N` suffix:
 
 The local generator's `requires` and `excludes` shortcuts create simple ID Requirements.
 
-ICC Plus parses the numeric part of `/ON#N` with JavaScript `parseInt` behavior. A prefix such as `/ON#2junk` therefore reads as 2. Negative forced activation counts are effectively a no-op in the source-verified 2.10.16 behavior. Preserve these quirks when reproducing source behavior.
+ICC Plus parses the numeric part of `/ON#N` with JavaScript `parseInt` behavior. A prefix such as `/ON#2junk` therefore reads as 2. Negative forced activation counts are effectively a no-op in the source-verified 2.11.4 behavior. Preserve these quirks when reproducing source behavior.
 
 ## Point Requirement
 
@@ -143,6 +143,37 @@ Arithmetic `more[].operator` codes modeled from the Viewer logic are `1` add, `2
 ```
 
 The selection-count comparator uses ICC Plus's own codes, which differ from Point Requirement operators. The local runtime models the reviewed Viewer behavior. For uncommon count rules, make passing and failing `play` audit cases rather than inferring the meaning from the numeric code.
+
+## 2.11 comparison and custom Requirements
+
+ICC Plus 2.11 keeps the older `points`, `pointCompare`, `selFromGroups`, `selFromRows`, and `selFromWhole` type names, then migrates them onto a shared comparison model:
+
+- `cmpType` `0` number, `1` Point, `2` Choice count, `3` Row count, `4` Group count.
+- `selTargets` holds the Row or Group IDs when the right-hand side is a count.
+- Legacy `selFromOperators` `1/2/3/4` become comparison operators `>=`, `==`, `<=`, and `!=`.
+
+New native types:
+
+```json
+{
+  "type": "choice",
+  "required": true,
+  "reqId": "stat_strength",
+  "cmpType": 0,
+  "reqPoints": 2,
+  "operator": "2"
+}
+```
+
+```json
+{
+  "type": "custom",
+  "required": true,
+  "reqId": "{choice:origin_mage} === 1 && {point:budget} > 5"
+}
+```
+
+Custom expressions accept `{point:ID}`, `{choice:ID}`, `{row:ID}`, `{word:ID}`, `{variable:ID}`, and `{req:ID}` placeholders.
 
 ## Global Requirement
 

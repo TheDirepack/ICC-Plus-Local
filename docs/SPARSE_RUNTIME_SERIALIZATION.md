@@ -1,6 +1,6 @@
 # Sparse project serialization
 
-ICC Plus Local targets ICC Plus 2.10.16 at upstream commit `2bba0cf9ebc2e54241c2390794e95e1c5091b293`.
+ICC Plus Local targets ICC Plus 2.11.4 at upstream commit `61bed155c446e4f31d46431733331a1a315a9cd0`.
 
 Normal saved `project.json` serialization omits fields only when their absence is proven safe for both the pinned Viewer behavior and ICC Plus Local's authoring round trip. This is the default project-save policy as well as the Viewer-package policy. It is not a generic "remove defaults" pass and it does not change source-level project intent.
 
@@ -10,7 +10,7 @@ A canonical sparse saved project must remain usable as an authoring artifact. Hy
 
 This means a normal saved project is expected to pass compatibility validation, not complete validation. Use `project validate` for the normal artifact and `project validate --complete` only when checking an explicitly materialized Creator-complete form.
 
-The omission inventory originated with verified 2.10.7 Viewer read paths. Upstream 2.10.14 and the current pinned 2.10.16 Viewer read `isChangeDiscount` and `tmpDisScore` during refund processing, so both are retained rather than omitted. The historical pinned-source 2.10.14 Chromium differential passed 35 gameplay cases, default export, field catalog, and required-field metadata comparisons. The current 2.10.16 differential passes 99 gameplay cases, 62 action traces and 13 targeted full/sparse comparisons. These targeted sparse cases do not prove every possible omission; unverified omission rules still require isolated official Viewer equivalence evidence.
+The omission inventory originated with verified 2.10.7 Viewer read paths. Upstream 2.10.14 and the current pinned 2.11.4 Viewer read `isChangeDiscount` and `tmpDisScore` during refund processing, so both are retained rather than omitted. The historical pinned-source 2.10.14 Chromium differential passed 35 gameplay cases, default export, field catalog, and required-field metadata comparisons. The current 2.11.4 differential passes 110 gameplay cases, 73 action traces and 13 targeted full/sparse comparisons. These targeted sparse cases do not prove every possible omission; unverified omission rules still require isolated official Viewer equivalence evidence.
 
 ## Automatic omissions
 

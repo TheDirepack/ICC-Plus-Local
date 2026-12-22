@@ -1,5 +1,13 @@
 # ICC Plus Local release notes
 
+## 0.10.0rc19 — ICC Plus 2.11.4 source sync and parity PRs (December 22, 2026)
+
+- Source pin updated to official `61bed155c446e4f31d46431733331a1a315a9cd0` (`v2.11.4`).
+- Ports 2.11 Requirement comparison/custom expressions, legacy selFrom migration, Row `deselectChoices`, and Build Form gzip+base64 encode/decode.
+- Incorporates reviewed PR #32 race-capture ZIP replay and PR #34 Result/Group Row card projection, including projected-card checks in the race comparator.
+- 2.10.17 legacy-browser packaging, 2.11 Creator UI, score strikethrough/notifications, backpack CORS image skipping, and 2.11.4 category/requirement-title UI remain official Viewer/Creator concerns and are recorded in `COVERAGE.md`.
+- Local verification: `./run-tests` 474 passed; `./examples/test_examples.sh` passed; `./run-compression-tests` 6 passed and 3 skipped. A local Chromium differential against pinned 2.11.4 source passed 110 gameplay cases, 73 action traces, 13 sparse cases, and 3 projected-row DOM traces. The repository `run-upstream-parity-tests` script still uses Chrome `--dump-dom`, which timed out after 90 seconds in this environment; the same built Viewer harness completed through the Chrome DevTools Protocol. CI remains the dump-dom gate.
+
 ## 0.10.0rc18 — Viewer card-click simulator parity (November 4, 2026)
 
 - Adds `Simulator.click()` and scripted `action: click` for player-style choice and selectable-add-on card interactions, distinct from explicit programmatic select/deselect.

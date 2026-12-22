@@ -1,6 +1,6 @@
 # ICC Plus field reference for scripted work
 
-This compact field catalog targets official ICC Plus 2.10.16. The field inventory was originally transcribed from the 2.10.14 `types.ts` snapshot; the unchanged field definitions have been checked against the pinned 2.10.16 source. It is not a replacement for the official Viewer source. It exists so a generator can find the native field names without opening the Creator UI.
+This compact field catalog targets official ICC Plus 2.11.4. The field inventory was originally transcribed from the 2.10.14 `types.ts` snapshot; the unchanged field definitions have been checked against the pinned 2.11.4 source. It is not a replacement for the official Viewer source. It exists so a generator can find the native field names without opening the Creator UI.
 
 ## Requirement
 
@@ -32,9 +32,11 @@ selRows
 more
 customTextIsOn
 customText
+cmpType
+selTargets
 ```
 
-Common `type` values modeled locally are `id`, `points`, `or`, `pointCompare`, `selFromGroups`, `selFromRows`, `selFromWhole`, `gid`, and `word`.
+Common `type` values modeled locally are `id`, `points`, `or`, `pointCompare`, `selFromGroups`, `selFromRows`, `selFromWhole`, `gid`, `word`, `choice`, and `custom`.
 
 ## Score
 
@@ -99,7 +101,7 @@ isCountDisabled
 deselectWhenNoAddon
 ```
 
-`isSelectableMultiple` only enables the repeatable UI path. A working counter also needs a mode. `isMultipleUseVariable: true` uses the signed `multipleUseVariable` count. `multipleScoreId` uses a Point Type-backed count. If neither mode is present, the pinned ICC Plus 2.10.16 Viewer leaves the counter inert.
+`isSelectableMultiple` only enables the repeatable UI path. A working counter also needs a mode. `isMultipleUseVariable: true` uses the signed `multipleUseVariable` count. `multipleScoreId` uses a Point Type-backed count. If neither mode is present, the pinned ICC Plus 2.11.4 Viewer leaves the counter inert.
 
 Activation:
 

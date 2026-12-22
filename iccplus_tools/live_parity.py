@@ -1075,6 +1075,32 @@ def live_cases() -> list[dict[str, Any]]:
             ],
         })
 
+    cases.append({
+        'name': 'custom_requirement_choice_and_point',
+        'project': _project(
+            rows=[_row('r', [
+                _choice('a'),
+                _choice('target', requireds=[_req('custom', reqId='{choice:a} === 1 && {point:p} > 5')]),
+            ])],
+            points=[_point('p', 10)],
+        ),
+        'actions': [{'op': 'select', 'id': 'a'}],
+        'check_requirements': ['target'],
+        'check_action_trace': True,
+    })
+    cases.append({
+        'name': 'choice_comparison_requirement',
+        'project': _project(
+            rows=[_row('r', [
+                _choice('counter', isSelectableMultiple=True, isMultipleUseVariable=True, numMultipleTimesPluss=5),
+                _choice('target', requireds=[_req('choice', reqId='counter', reqPoints=2, operator='2', cmpType=0)]),
+            ])],
+            points=[_point('p', 10)],
+        ),
+        'actions': [{'op': 'select', 'id': 'counter'}, {'op': 'select', 'id': 'counter'}],
+        'check_requirements': ['target'],
+        'check_action_trace': True,
+    })
     return cases
 
 

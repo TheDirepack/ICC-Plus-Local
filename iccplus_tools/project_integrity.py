@@ -14,6 +14,7 @@ from typing import Any
 
 from .field_types import field_type_code, value_matches, expected_text
 from .model import ProjectIndex
+from .requirements import migrate_project_requirements
 from .upstream_2106 import ICCPLUS_VERSION, default_export_project
 
 
@@ -307,6 +308,12 @@ def hydrate_project(project: dict[str, Any], *, upgrade_version: bool = False) -
             'from': previous,
             'to': ICCPLUS_VERSION,
             'source': 'pinned_official_target',
+        })
+        migrate_project_requirements(project)
+        changes.append({
+            'path': '/requireds',
+            'action': 'migrated',
+            'source': 'iccplus_2_11_requirement_migration',
         })
     return changes
 

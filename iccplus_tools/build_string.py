@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import base64
+import gzip
 import math
 import re
 from typing import Any
@@ -125,6 +127,17 @@ def build_entry_text(entry: NativeBuildEntry) -> str:
 
 def serialize_build_entries(entries: list[NativeBuildEntry]) -> str:
     return ','.join(build_entry_text(entry) for entry in entries)
+
+
+def encode_build_string(value: str) -> str:
+    """Match ICC Plus 2.11 AppBuildForm gzip+base64 Encode Choice IDs."""
+    return base64.b64encode(gzip.compress(value.encode('utf-8'), mtime=0)).decode('ascii')
+
+
+def decode_build_string(value: str) -> str:
+    """Match ICC Plus 2.11 AppBuildForm Decode Choice IDs."""
+    raw = base64.b64decode(value.encode('ascii'), validate=False)
+    return gzip.decompress(raw).decode('utf-8')
 
 
 def entry_to_dict(entry: NativeBuildEntry) -> dict[str, Any]:

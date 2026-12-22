@@ -4,13 +4,13 @@ import copy
 import json
 from typing import Any
 
-ICCPLUS_VERSION = "2.10.16"
-ICCPLUS_COMMIT = "2bba0cf9ebc2e54241c2390794e95e1c5091b293"
+ICCPLUS_VERSION = "2.11.4"
+ICCPLUS_COMMIT = "61bed155c446e4f31d46431733331a1a315a9cd0"
 ICCPLUS_REPOSITORY = "wahaha303/ICC-Plus-Svelte"
 
 # These values are transcribed from ICCPlus/src/lib/store/store.svelte.ts at
 # ICCPLUS_COMMIT. Field names and even upstream typos are intentionally kept
-# verbatim because a newly exported project must match ICC Plus 2.10.16.
+# verbatim because a newly exported project must match ICC Plus 2.11.4.
 FILTER_STYLING: dict[str, Any] = {
     "selFilterBlurIsOn": False,
     "selFilterBlur": 0,
@@ -564,12 +564,12 @@ DEFAULT_APP: dict[str, Any] = {
 
 
 def default_project() -> dict[str, Any]:
-    """Return an exact deep copy of ICC Plus 2.10.16 ``defaultApp``."""
+    """Return an exact deep copy of ICC Plus 2.11.4 ``defaultApp``."""
     return copy.deepcopy(DEFAULT_APP)
 
 
 def default_export_project() -> dict[str, Any]:
-    """Return the object emitted by ICC Plus 2.10.16 Save to Disk on a new project.
+    """Return the object emitted by ICC Plus 2.11.4 Save to Disk on a new project.
 
     Save to Disk runs ``app.activated = getSelectedObjectId().split(',')``.
     For an empty build ``getSelectedObjectId()`` is ``''``, so this is ``['']``.
