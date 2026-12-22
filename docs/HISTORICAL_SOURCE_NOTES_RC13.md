@@ -1,6 +1,6 @@
 # Historical source notes — rc13 / Viewer 2.10.7
 
-> Archived provenance from September 2026, **not** the current target. For the active rc17 / Viewer 2.10.16 source pin and test results, read [`../SOURCE_NOTES.md`](../SOURCE_NOTES.md) and `../PACKAGE_MANIFEST.json`.
+> Archived provenance from September 2026, **not** the current target. For the active rc19 / Viewer 2.11.4 source pin and test results, read [`../SOURCE_NOTES.md`](../SOURCE_NOTES.md) and `../PACKAGE_MANIFEST.json`.
 
 ICC Plus Local 0.10.0rc13 targeted ICC Plus 2.10.7.
 

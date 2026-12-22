@@ -1,4 +1,4 @@
-"""Result/Group Row card projection from pinned ICC Plus Viewer 2.10.16 AppRow.
+"""Result/Group Row card projection from pinned ICC Plus Viewer 2.11.4 AppRow.
 
 Offline simulator/player-view regressions; the official Chromium DOM
 differential is a separate gate, not implied by passing this file.

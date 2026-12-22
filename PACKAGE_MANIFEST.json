@@ -62,7 +62,7 @@
   "official_web_gui_verification": {
     "historical_2_10_6": "C01 official Creator export exactly matched the retained 2.10.6 round-trip fixture",
     "browser_authority": "official Creator/Viewer remains authoritative for rendering and browser-only behavior",
-    "current_2_10_16": "Official Chromium Viewer 2.11.4 differential passed 99 gameplay cases, 62 action traces, 13 full-vs-sparse project comparisons and exact blank export/schema verification at commit 630185fa, without errors. Headless simulator does not replace Viewer UI or all advanced native discount state."
+    "current_2_11_4": "Official Chromium Viewer 2.11.4 differential passed 110 gameplay cases, 73 action traces, 13 full-vs-sparse project comparisons, 3 projected Result/Group Row DOM traces, and exact blank export/schema verification at commit 61bed155c446e4f31d46431733331a1a315a9cd0, without errors. Headless simulator does not replace Viewer UI or all advanced native discount state."
   },
   "historical_manifest": "PACKAGE_MANIFEST_RC11.json",
   "cyoa_skills": {
