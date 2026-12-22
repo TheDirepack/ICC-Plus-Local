@@ -5,7 +5,7 @@ from iccplus_tools.version import __version__ as CURRENT_TOOL_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-CURRENT_ICCPLUS_VERSION = "2.10.16"
+CURRENT_ICCPLUS_VERSION = "2.11.4"
 
 RETAINED = {
     "iccplus-local",

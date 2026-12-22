@@ -1,10 +1,10 @@
 # CLI reference
 
-The canonical ICC Plus Local 0.10.0rc18 surface has 11 top-level commands.
+The canonical ICC Plus Local 0.10.0rc19 surface has 11 top-level commands.
 
 ## `generate`
 
-Create the blank ICC Plus 2.10.16 project, complete-validate it in memory, and save it in the normal sparse form.
+Create the blank ICC Plus 2.11.4 project, complete-validate it in memory, and save it in the normal sparse form.
 
 ```bash
 iccplus-local generate -o project.json

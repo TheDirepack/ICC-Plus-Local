@@ -75,9 +75,9 @@ def test_hydration_repairs_sparse_entities_but_never_invents_missing_identity():
 
 def test_hydration_never_downgrades_a_future_project_version():
     project = default_export_project()
-    project['version'] = '2.11.0'
+    project['version'] = '2.12.0'
     changes = hydrate_project(project, upgrade_version=True)
-    assert project['version'] == '2.11.0'
+    assert project['version'] == '2.12.0'
     assert not any(x.get('path') == '/version' and x.get('action') == 'upgraded' for x in changes)
     report = validate_complete(project)
     assert report['valid'] is False

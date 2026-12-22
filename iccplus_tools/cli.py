@@ -34,7 +34,7 @@ from .gui_parity import gui_parity_report
 from .guides import guide, guide_topics
 from .image_edit import crop_webp, webp_data_url
 from .image_assets import prepare_image_reference
-from .build_string import entry_to_dict, parse_build_string
+from .build_string import decode_build_string, encode_build_string, entry_to_dict, parse_build_string
 from .sparse_project import sparsify_project
 from .creator_helpers import (
     CREATOR_SYMBOLS, ROW_SORT_MODES, clean_private_styling, creator_id_csv, export_design, font_inventory, ids_from_titles, import_design,
@@ -1938,14 +1938,18 @@ def cmd_build_string(a: argparse.Namespace) -> int:
 
     if a.action == 'export':
         value = sim.export_build_string()
+        encoded = encode_build_string(value) if getattr(a, 'encode', False) else None
         out: dict[str, Any] = {
             'ok': True,
             'format': 'iccplus-2.10.7-build-string',
-            'build_string': value,
+            'build_string': encoded if encoded is not None else value,
             'entry_count': len(parse_build_string(value)),
         }
+        if encoded is not None:
+            out['encoded'] = True
+            out['decoded_build_string'] = value
         if a.output:
-            Path(a.output).write_text(value, encoding='utf-8')
+            Path(a.output).write_text(out['build_string'], encoding='utf-8')
             out['written'] = a.output
         emit(out)
         return 0
@@ -1953,6 +1957,8 @@ def cmd_build_string(a: argparse.Namespace) -> int:
     if a.value is None:
         raise ValueError('build-string import requires VALUE, @file, file path, or - for stdin')
     value = text_source(a.value).strip()
+    if getattr(a, 'encoded', False):
+        value = decode_build_string(value)
     parsed = parse_build_string(value)
     sim.load_build_string(value)
     runtime_state = sim.export_state(include_events=False)
@@ -2510,7 +2516,7 @@ def add_project_namespace(sub: argparse._SubParsersAction) -> None:
     r = pt.add_parser('build-summary', help='Render the Creator Build Form human-readable selected-choice summary'); r.add_argument('project'); r.add_argument('--state'); r.add_argument('--separate-rows', action='store_true'); r.add_argument('-o','--output'); r.add_argument('--seed', type=int, default=0); r.add_argument('--allow-project-mismatch', action='store_true'); add_output_flags(r); r.set_defaults(func=cmd_build_summary)
 
     r = pt.add_parser('build-string', help='Import or export ICC Plus native Build Form strings')
-    r.add_argument('project'); r.add_argument('action', choices=['export','import']); r.add_argument('value', nargs='?'); r.add_argument('--state'); r.add_argument('--state-out'); r.add_argument('-o','--output'); r.add_argument('--seed', type=int, default=0); r.add_argument('--allow-project-mismatch', action='store_true'); add_output_flags(r); r.set_defaults(func=cmd_build_string)
+    r.add_argument('project'); r.add_argument('action', choices=['export','import']); r.add_argument('value', nargs='?'); r.add_argument('--state'); r.add_argument('--state-out'); r.add_argument('-o','--output'); r.add_argument('--seed', type=int, default=0); r.add_argument('--allow-project-mismatch', action='store_true'); r.add_argument('--encode', action='store_true', help='On export, gzip+base64 encode the Build Form string like ICC Plus 2.11. On import, decode that encoding first.'); r.add_argument('--encoded', action='store_true', help='Treat the imported VALUE as a 2.11 encoded Build Form string.'); add_output_flags(r); r.set_defaults(func=cmd_build_string)
 
 def add_media_namespace(sub: argparse._SubParsersAction) -> None:
     """Register project media resources. Image compression is automatic."""
@@ -2718,6 +2724,8 @@ def parser() -> argparse.ArgumentParser:
     q.add_argument('-o', '--output', help='For export: write only the raw Build Form string here.')
     q.add_argument('--seed', type=int, default=0, help='Seed for clean state or replay. Build strings carry random outcomes explicitly.')
     q.add_argument('--allow-project-mismatch', action='store_true', help='Allow --state from another project fingerprint for deliberate compatibility testing.')
+    q.add_argument('--encode', action='store_true', help='On export, gzip+base64 encode the Build Form string like ICC Plus 2.11.')
+    q.add_argument('--encoded', action='store_true', help='Treat the imported VALUE as a 2.11 encoded Build Form string.')
     q.set_defaults(func=cmd_build_string)
 
     q = sub.add_parser('session', help='Run or continue a serializable headless CYOA session')

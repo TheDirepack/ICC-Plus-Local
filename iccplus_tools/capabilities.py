@@ -26,7 +26,7 @@ OPERATION_KINDS = [
 
 REQUIREMENT_TYPES = [
     'id', 'points', 'or', 'pointCompare', 'selFromGroups', 'selFromRows',
-    'selFromWhole', 'gid', 'word',
+    'selFromWhole', 'gid', 'word', 'choice', 'custom',
 ]
 
 HIDE_CONTENT_CODES = {

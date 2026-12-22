@@ -222,7 +222,7 @@ Playback belongs to Viewer testing.
 
 ## Category
 
-ICC Plus categories do not use a string ID in the pinned 2.10.16 type. Their identity is `(type, idx)`:
+ICC Plus categories do not use a string ID in the pinned 2.11.4 type. Their identity is `(type, idx)`:
 
 ```json
 {

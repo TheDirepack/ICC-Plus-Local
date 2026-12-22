@@ -129,6 +129,15 @@ def _req_refs(out: list[Diagnostic], ent: Entity, index: ProjectIndex, sets: dic
     elif typ == 'word':
         if rid and rid not in sets['words']:
             _diag(out, 'requirement.missing_word', 'error', ent.path + '/reqId', f'word requirement references missing word {rid!r}.', ent)
+    elif typ == 'choice':
+        if rid and rid not in sets['activation']:
+            _diag(out, 'requirement.missing_selectable', 'error', ent.path + '/reqId', f'choice comparison references missing selectable {rid!r}.', ent)
+        for i, target in enumerate(_strings(req.get('selTargets'))):
+            if target not in sets['groups'] and target not in sets['rows']:
+                _diag(out, 'requirement.missing_target', 'warning', f'{ent.path}/selTargets/{i}', f'comparison target {target!r} is not a known Group or Row.', ent)
+    elif typ == 'custom':
+        if not rid:
+            _diag(out, 'requirement.custom_empty', 'warning', ent.path + '/reqId', 'custom requirement expression is empty.', ent)
     elif typ not in {'or', 'selFromWhole', ''}:
         _diag(out, 'requirement.unknown_type', 'warning', ent.path + '/type', f'Unknown requirement type {typ!r}; simulator will treat it as unmet.', ent)
 
